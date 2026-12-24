@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatBot 101</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+    #messages { border: 1px solid #ccc; border-radius: 6px; height: 300px; overflow-y: auto; padding: 0.5rem; margin-bottom: 0.5rem; }
+    .msg { margin: 0.25rem 0; }
+    .you { color: #1a4f8b; }
+    .bot { color: #222; }
+    form { display: flex; gap: 0.5rem; }
+    #text { flex: 1; padding: 0.4rem; }
+  </style>
+</head>
+<body>
+  <h1>ChatBot 101</h1>
+  <div id="messages"></div>
+  <form id="form">
+    <input id="text" type="text" placeholder="Type a message" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+  <script>
+    var messages = document.getElementById("messages");
+    var input = document.getElementById("text");
+
+    function addMessage(who, text) {
+      var div = document.createElement("div");
+      div.className = "msg " + (who === "You" ? "you" : "bot");
+      div.textContent = who + ": " + text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) return;
+      addMessage("You", text);
+      input.value = "";
+      fetch("/", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({message: text})})
+        .then(function (res) { return res.json(); })
+        .then(function (data) { addMessage("Bot", data.response || data.error || "No reply."); })
+        .catch(function () { addMessage("Bot", "Could not reach the chatbot."); });
+    });
+  </script>
+</body>
+</html>

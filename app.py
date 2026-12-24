@@ -8,6 +8,10 @@ bot = first("dataset.json")
 def home():
     return "✅ Chatbot API is running. "
 
+@app.route('/chat', methods=['GET'])
+def chat_page():
+    return app.send_static_file('chat.html')
+
 @app.route('/', methods=['POST'])
 def chat():
     data = request.get_json()
