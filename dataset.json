@@ -18,5 +18,37 @@
     {
       "question": "bye",
       "answer": "Goodbye! Have a great day."
+    },
+    {
+      "question": "good morning",
+      "answer": "Good morning! Hope you have a lovely day."
+    },
+    {
+      "question": "good night",
+      "answer": "Good night! See you tomorrow."
+    },
+    {
+      "question": "thank you",
+      "answer": "You're welcome!"
+    },
+    {
+      "question": "thanks",
+      "answer": "Happy to help!"
+    },
+    {
+      "question": "help",
+      "answer": "Try saying hello, asking my name, or saying bye."
+    },
+    {
+      "question": "what can you do",
+      "answer": "I can answer a few simple questions from my list."
+    },
+    {
+      "question": "who made you",
+      "answer": "I was built as a small Flask chatbot project."
+    },
+    {
+      "question": "how old are you",
+      "answer": "I'm brand new, so I'm very young!"
     }
   ]
